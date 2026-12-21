@@ -16,6 +16,7 @@ namespace Soenneker.Copper.OpenApiClientUtil;
 /// <inheritdoc cref="ICopperOpenApiClientUtil"/>
 public sealed class CopperOpenApiClientUtil : ICopperOpenApiClientUtil
 {
+    private static readonly AnonymousAuthenticationProvider _authenticationProvider = new();
     private readonly AsyncSingleton<CopperOpenApiClient> _client;
 
     public CopperOpenApiClientUtil(ICopperOpenApiHttpClient httpClientUtil, IConfiguration configuration)
@@ -25,7 +26,7 @@ public sealed class CopperOpenApiClientUtil : ICopperOpenApiClientUtil
             var clientProvider = (ICopperOpenApiHttpClient)state;
             HttpClient httpClient = await clientProvider.Get(token).NoSync();
 
-            var requestAdapter = new HttpClientRequestAdapter(new AnonymousAuthenticationProvider(), httpClient: httpClient);
+            var requestAdapter = new HttpClientRequestAdapter(_authenticationProvider, httpClient: httpClient);
 
             return new CopperOpenApiClient(requestAdapter);
         });
