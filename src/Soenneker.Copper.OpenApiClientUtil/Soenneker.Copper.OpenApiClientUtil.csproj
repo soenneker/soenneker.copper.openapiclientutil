@@ -46,7 +46,7 @@
     </ItemGroup>
 
     <ItemGroup>
-        <PackageReference Include="Soenneker.Copper.HttpClients" Version="11.0.165" />
+        <PackageReference Include="Soenneker.Copper.HttpClients" Version="11.0.166" />
         <PackageReference Include="Soenneker.Copper.OpenApiClient" Version="11.0.53" />
     </ItemGroup>
 </Project>
